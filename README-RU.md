@@ -1,45 +1,151 @@
 <p align="center">
-  <a href="#how-to-build-manually">Manually</a> •
-  <a href="#docker-images">Docker</a> •
-  <a href="#how-to-create-a-keypair">Keypair</a> •
-  <a href="#packages">Binaries</a> •
-  <a href="#env-variables">Variables</a><br>
-  [<a href="README-FR.md">French</a>] | [<a href="README-DE.md">Deutsch</a>] | [<a href="README-NL.md">Nederlands</a>] | [<a href="README-TW.md">繁體中文</a>] | [<a href="README-ZH.md">简体中文</a>] | [<a href="README-RU.md">русски</a>]<br>
+  <a href="#установка">Установка</a> •
+  <a href="#первый-запуск">Первый запуск</a> •
+  <a href="#настройка">Настройка</a> •
+  <a href="#клиенты">Клиенты</a> •
+  <a href="#сборка-из-исходного-кода">Сборка</a> •
+  <a href="#поддержать-sctgdesk">Спонсорство</a> •
+  <a href="https://sctg-development.github.io/sctgdesk-server/">Руководство</a><br>
+  [<a href="README.md">English</a>] | [<a href="README-FR.md">Français</a>] | [<a href="README-DE.md">Deutsch</a>] | [<a href="README-NL.md">Nederlands</a>] | [<a href="README-TW.md">繁體中文</a>] | [<a href="README-ZH.md">简体中文</a>] | [<a href="README-RU.md">Русский</a>]<br>
 </p>
 
-# Серверная программа SctgDesk
+# SCTGDesk
 
-[![build](https://github.com/sctg-development/sctgdesk-server/actions/workflows/multiarch-docker-hub.yml/badge.svg)](https://github.com/sctg-development/sctgdesk-server/actions/workflows/multiarch-docker-hub.yml)
-[![build](https://github.com/sctg-development/sctgdesk-server/actions/workflows/macos-intel-build.yml/badge.svg)](https://github.com/sctg-development/sctgdesk-server/actions/workflows/macos-intel-build.yml)
-[![build](https://github.com/sctg-development/sctgdesk-server/actions/workflows/windows.yml/badge.svg)](https://github.com/sctg-development/sctgdesk-server/actions/workflows/windows.yml)
+[![Docker Pulls](https://img.shields.io/docker/pulls/sctg/sctgdesk-server)](https://hub.docker.com/r/sctg/sctgdesk-server)
+[![GitHub stars](https://img.shields.io/github/stars/sctg-development/sctgdesk-server?style=flat)](https://github.com/sctg-development/sctgdesk-server/stargazers)
+[![CI](https://github.com/sctg-development/sctgdesk-server/actions/workflows/ci.yml/badge.svg)](https://github.com/sctg-development/sctgdesk-server/actions/workflows/ci.yml)
+[![Sponsor](https://img.shields.io/badge/sponsor-sctg--development-ea4aaa?logo=githubsponsors)](https://github.com/sponsors/sctg-development)
 
-[**Двоичная загрузка**](https://github.com/sctg-development/sctgdesk-server/releases)
+**Полноценный self-hosted сервер удалённого рабочего стола: сервер RustDesk, а также REST API, веб-консоль, веб-клиент и
+пакеты для Linux, OpenWrt, Windows и macOS, которые отсутствуют в открытом upstream-проекте.**
 
-[**Документация по API**](https://sctg-development.github.io/sctgdesk-api-server/)
+SCTGDesk — это self-hosted сервер удалённого рабочего стола с собственными клиентами, основанный на
+[RustDesk](https://github.com/rustdesk/rustdesk). Это свободное программное обеспечение под лицензией **AGPL-3.0**.
 
-Это модифицированная версия RustDesk Server, которая является бесплатной и имеет открытый исходный код.
+> **SCTGDesk — независимый проект. Он не связан с проектом RustDesk или компанией Purslane Ltd., не одобрен и не
+> спонсируется ими.** «RustDesk» — название исходного проекта; оно используется здесь исключительно для указания
+> происхождения и совместимости данного ПО.
 
-*   Первое отличие заключается в том, что эта версия включает в себя новую *протокол tcp* режим включен в версию RustDesk Server Pro.
-*   Второе отличие заключается в том, что эта версия включает в себя предварительную реализацию сервера API Rustdesk Server Pro.
-    *   Поддержка персональной адресной книги
-    *   Поддержка общей адресной книги на уровне группы
-        *   Только для чтения, Чтение-запись, Admin
-    *   Поддержка общей адресной книги на уровне пользователя
-        *   Только для чтения, Чтение-запись, Admin
-*   Третье отличие заключается в том, что эта версия включает в себя предварительную реализацию простой веб-консоли.
+Этот репозиторий содержит весь проект целиком: сервер, API-сервер, веб-консоль и overlay для клиента. Он заменяет
+прежние репозитории `sctgdesk-api-server` и `sctgdesk`, которые перенесены в архив.
 
-Веб-консоль доступна по адресу `http://<server-ip>:21114/` с логином "admin" и паролем "Hello,world!" .\
-Вы можете ознакомиться с документацией API на встроенном сервере API по адресу `http://<server-ip>:21114/api/doc/`.
+> **Используете SCTGDesk? Расскажите нам.** Образ уже скачали более 100 000 раз, но обратную связь оставляют немногие.
+> Звезда репозиторию, сообщение в [Discussions](https://github.com/sctg-development/sctgdesk-server/discussions) или запись в
+> [ADOPTERS.md](ADOPTERS.md) займут минуту и покажут, что эта работа действительно полезна.
+> Если ваша команда полагается на проект, пожалуйста, прочитайте раздел [Поддержать SCTGDesk](#поддержать-sctgdesk).
 
-Неинтерактивная документация по API доступна по адресу [sctgdesk-api-server repo](https://sctg-development.github.io/sctgdesk-api-server/).
+## Возможности
 
-## ТЛ; ДОКТОР
+* Сервер RustDesk: `hbbs` (ID- и rendezvous-сервер) и `hbbr` (relay-сервер), а также утилита `rustdesk-utils`
+  (генерация ключевых пар, проверка доступности). Полная совместимость с официальными клиентами RustDesk.
+* Серверная реализация **зашифрованных подключений по TCP и WebSocket** (обмен ключами версий 0 и 1), которой нет в
+  открытом upstream-сервере. Именно она обеспечивает работу **веб-клиента**.
+* Встроенный в `hbbs` **REST API**, совместимый с клиентами: вход (по паролю, OpenID Connect / OAuth2: GitHub, Dex
+  или любой стандартный OAuth2-провайдер), сессии, сохраняющиеся после перезапуска, личные и общие адресные книги (для
+  пользователей и групп с правами «только чтение» / «чтение и запись» / «администратор»), управление пользователями и
+  группами, а также эндпоинты обновления ПО.
+* **Веб-консоль** для управления всем перечисленным и интерактивная документация API.
+* **История подключений** с заметками к каждой сессии (что было выполнено), поиском и экспортом в CSV, автоматически
+  заполняемая клиентами RustDesk.
+* Режим запрета неавторизованного управления устройствами (`--logged-in-only`).
+* **Клиент** (`client/`): upstream RustDesk с небольшим overlay-слоем, брендируемым при сборке вашим названием,
+  адресами серверов и ключом; а также **веб-клиент**.
 
-Вы можете использовать следующие `docker-compose.yml` Файл для запуска сервера:
+## Один сервер — любая платформа
+
+Один и тот же сервер запускается на сервере в дата-центре, Windows Server, Mac, Raspberry Pi или роутере — из одного
+релиза и в привычном для каждой платформы формате:
+
+| Платформа | Архитектуры | Как установить |
+|---|---|---|
+| **Linux** | amd64, arm64, armv7 (armhf) | пакеты `deb` и `rpm`, **подписанные репозитории apt и dnf**, статические бинарники, Docker-образ (amd64, arm64) |
+| **OpenWrt** 25.12+ | x86_64, aarch64, armv7, **MIPS big endian** (ath79) и **MIPS little endian** (ramips) | **подписанный репозиторий `apk`**, сервис `procd` и конфигурация UCI |
+| **Windows** | amd64, arm64 | zip-архив, **winget** и **нативные службы Windows** (`sc.exe`) |
+| **macOS** | Intel, Apple Silicon | zip-архив |
+
+Все бинарные файлы для Linux и OpenWrt собраны **статически** (musl): никаких внешних библиотек устанавливать не нужно,
+один и тот же файл работает в любом дистрибутиве.
+
+Совместимость — главный приоритет: сервер должен без проблем работать с официальными клиентами RustDesk, а изменения в
+upstream-файлах сведены к минимуму, чтобы без труда подтягивать новые релизы.
+
+## Установка
+
+Выберите подходящий способ. При любом варианте вам понадобятся **пара ключей** и открытые порты из таблицы ниже.
+
+### Пакеты Linux (deb, rpm) и репозитории пакетов
+
+В каждом релизе доступны пакеты `sctgdesk-server-hbbs`, `sctgdesk-server-hbbr` и `sctgdesk-server-utils` для **amd64**,
+**arm64** и **armv7** (32-битный ARM, `armhf`) в форматах `.deb` и `.rpm`, собранные из статических musl-бинарников
+(без зависимостей от системных библиотек). Они заменяют прежние пакеты `rustdesk-server-*`.
+
+**Из подписанных репозиториев** (обновляются вместе с системой):
+
+```bash
+# Debian, Ubuntu
+sudo mkdir -p /etc/apt/keyrings
+sudo curl -fsSL https://sctg-development.github.io/sctgdesk-server/apt/sctgdesk.gpg -o /etc/apt/keyrings/sctgdesk.gpg
+echo "deb [signed-by=/etc/apt/keyrings/sctgdesk.gpg] https://sctg-development.github.io/sctgdesk-server/apt stable main" |
+  sudo tee /etc/apt/sources.list.d/sctgdesk.list
+sudo apt update && sudo apt install sctgdesk-server-hbbs sctgdesk-server-hbbr
+
+# Fedora, RHEL и производные: файл .repo см. в docs/repositories.md, затем
+sudo dnf install sctgdesk-server-hbbs sctgdesk-server-hbbr
+```
+
+**Или из файлов релиза:**
+
+```bash
+sudo apt install ./sctgdesk-server-hbbs_*_amd64.deb ./sctgdesk-server-hbbr_*_amd64.deb ./sctgdesk-server-utils_*_amd64.deb
+# или: sudo dnf install ./sctgdesk-server-*.rpm
+```
+
+При первой установке в пустой каталог данных обе службы запускаются со случайно сгенерированной парой ключей; параметры
+задаются в `/etc/default/sctgdesk-hbbs` и `-hbbr` (см. [руководство по развёртыванию](docs/deployment.md), где также
+описана миграция со старых пакетов `rustdesk-server-*`: **не удаляйте их с флагом `purge`**). При обновлении запущенные
+службы перезапускаются автоматически. Данные хранятся в `/var/lib/rustdesk-server`, журналы — в
+`/var/log/rustdesk-server`; юниты запускаются от имени `root`.
+
+Подробности о репозиториях и ключах подписи — в [Package repositories](docs/repositories.md).
+
+### OpenWrt
+
+Для OpenWrt 25.12 и новее (`apk`), на роутерах с архитектурами x86_64, ARM (aarch64, armv7) и MIPS (`mips_24kc` для
+ath79, `mipsel_24kc` для ramips):
+
+```sh
+wget -O /etc/apk/keys/sctgdesk.rsa.pub https://sctg-development.github.io/sctgdesk-server/apk/sctgdesk.rsa.pub
+. /etc/openwrt_release        # DISTRIB_ARCH: архитектура пакетов вашего роутера, например mips_24kc
+echo "https://sctg-development.github.io/sctgdesk-server/apk/$DISTRIB_ARCH/APKINDEX.tar.gz" > /etc/apk/repositories.d/sctgdesk.list
+apk update && apk add sctgdesk-server-hbbs sctgdesk-server-hbbr
+```
+
+Каждый компонент оформлен как сервис `procd` с настройкой через UCI (`/etc/config/sctgdesk-hbbs`). Размер `hbbs`
+составляет около 13 МБ для MIPS (оптимизировано по размеру) и 33 МБ для остальных архитектур: если во встроенной
+флеш-памяти недостаточно места, разместите его и каталог данных на USB-накопителе или extroot; `hbbr` занимает 3 МБ.
+Сборка `mips_24kc` протестирована на двух реальных роутерах ath79 (QCA9558 и QCA956X); остальные архитектуры проверялись
+в QEMU или на другом оборудовании. Для более старых версий OpenWrt и других архитектур можно использовать статические
+бинарники из релиза. Подробности: [Package repositories](docs/repositories.md).
+
+### Бинарные файлы (Linux, Windows, macOS)
+
+На странице [релизов](https://github.com/sctg-development/sctgdesk-server/releases) также доступны zip-архивы с `hbbs`,
+`hbbr` и `rustdesk-utils` для Windows (amd64, arm64) и macOS (Intel, Apple Silicon) вместе с файлами контрольных сумм
+`SHA256SUMS-*`. Распакуйте архив и запустите программы из каталога, в котором должны храниться данные (см.
+[Первый запуск](#первый-запуск)).
+
+В **Windows** их можно установить через `winget install SCTG.SCTGDeskServer --scope machine` и запускать как системные
+службы (`hbbs.exe --windows-service`, создаются через `sc.exe`): см. [On Windows](docs/windows.md).
+
+Исполняемые файлы для Windows бесплатно подписываются цифровой подписью через [SignPath.io](https://signpath.io)
+сертификатом [SignPath Foundation](https://signpath.org). См. раздел [Подпись кода](#подпись-кода).
+
+### Docker
+
+Образы публикуются на [Docker Hub](https://hub.docker.com/r/sctg/sctgdesk-server/) под именем `sctg/sctgdesk-server`.
+Сохраните файл ниже как `docker-compose.yml`, заменив `sctgdesk.example.com` на адрес вашего сервера:
 
 ```yaml
-version: '3'
-
 networks:
   sctgdesk-net:
     external: false
@@ -77,22 +183,175 @@ services:
     restart: unless-stopped
 ```
 
-и запустите сервер с:
-
 ```bash
-mkdir -p data
-docker-compose up 
+mkdir -p data && docker compose up -d
 ```
 
-### Пользователь admin по умолчанию
+При использовании SELinux добавьте суффикс `:z` к монтируемому тому или передайте `--security-opt label=disable`. Без
+`--net=host` прямые P2P-подключения не работают (весь трафик идёт через relay-сервер). В каталоге `deploy/helm` есть
+Helm-чарт (требует рефакторинга), а в `kubernetes/` — пример манифеста.
 
-Пользователь admin по умолчанию создается с именем пользователя `admin` и пароль `Hello,world!`. Вы можете изменить пароль после первого входа в веб-консоль.
+### Порты
 
-## API Автономная версия
+| Порт | Протокол | Сервис | Назначение |
+|---|---|---|---|
+| 21114 | TCP | `hbbs` | REST API, веб-консоль, документация API (`--api-port`) |
+| 21115 | TCP | `hbbs` | Определение типа NAT |
+| 21116 | TCP + **UDP** | `hbbs` | ID / rendezvous |
+| 21117 | TCP | `hbbr` | Relay (ретрансляция) |
+| 21118 | TCP | `hbbs` | WebSocket (веб-клиент) |
+| 21119 | TCP | `hbbr` | WebSocket (веб-клиент) |
 
-Автономная версия API — это версия сервера, которая включает в себя сервер API и веб-консоль, но не сервер рандеву.\
-Автономная версия доступна в собственном репозитории [sctgdesk-api-сервер](https://github.com/sctg-development/sctgdesk-api-server).\
-По всем вопросам, связанным с API или веб-консолью, обращайтесь к [sctgdesk-api-сервер](https://github.com/sctg-development/sctgdesk-api-server) хранилище.
+Откройте эти порты в брандмауэре. При публикации в интернете порты API и WebSocket следует разместить за обратным прокси
+с TLS — см. [руководство по развёртыванию](docs/deployment.md).
+
+## Первый запуск
+
+`hbbs` и `hbbr` хранят свои данные (пару ключей, базу данных SQLite) в **текущем рабочем каталоге**.
+
+```bash
+mkdir -p /var/lib/sctgdesk && cd /var/lib/sctgdesk
+hbbr &
+hbbs -r relay.example.com &
+```
+
+При первом запуске `hbbs` создаёт файлы `id_ed25519` (закрытый ключ) и `id_ed25519.pub` (**открытый ключ**, который
+нужно передать клиентам). Чтобы сгенерировать или проверить пару ключей вручную:
+
+```bash
+rustdesk-utils genkeypair
+rustdesk-utils validatekeypair <public key> <secret key>
+```
+
+Чтобы отклонять клиентов без ключа, запускайте оба сервера с параметром `-k <ключ>` (или переменной `KEY=<ключ>`).
+Проверить, что сервер отвечает на всех портах, можно командой `rustdesk-utils doctor <сервер>`.
+
+**Администратор по умолчанию.** Веб-консоль доступна по адресу `http://<сервер>:21114/`, документация API — по адресу
+`http://<сервер>:21114/api/doc/`. В новой базе данных создаётся пользователь `admin` с общеизвестным паролем
+`Hello,world!`: **обязательно смените его при первом входе**.
+
+## Настройка
+
+`hbbs` и `hbbr` принимают настройки через аргументы командной строки (`hbbs --help`), переменные окружения или файл
+`.env`.
+
+| Переменная | Бинарник | Описание |
+| --- | --- | --- |
+| ALWAYS_USE_RELAY | hbbs | при значении **"Y"** запрещает прямые P2P-подключения |
+| DB_URL | hbbs | путь к базе данных SQLite (по умолчанию `./db_v2.sqlite3`) |
+| LOGGED_IN_ONLY | hbbs | при значении **"Y"** управлять устройствами могут только вошедшие пользователи (аналог `--logged-in-only`) |
+| ONLINE_LOGGED_IN_ONLY | hbbs | при значении **"Y"** сведения о том, какие устройства в сети, отправляются только адресам авторизованных пользователей (аналог `--online-logged-in-only`); по умолчанию выключено, см. [руководство по развёртыванию](docs/deployment.md#only-logged-in-users-see-who-is-online) |
+| ALLOW_REMOTE_BACKUP | hbbs | при значении **"Y"** администратор может скачать резервную копию (БД, пара ключей, конфигурация) через `GET /api/backup` или из веб-консоли (аналог `--allow-remote-backup`); по умолчанию выключено, см. [руководство по развёртыванию](docs/deployment.md#download-a-backup) |
+| RELAY_APPROVAL | hbbs, hbbr | при значении **"Y"** на обоих сервисах `hbbr` ретранслирует только те сессии, которые перенаправил `hbbs` (аналог `--relay-approval`); по умолчанию выключено, см. [руководство по развёртыванию](docs/deployment.md#relay-only-the-sessions-of-hbbs) |
+| REQUIRE_KX_V1 | hbbs | при значении **"Y"** отклоняет клиентов, использующих устаревший (версии 0) обмен ключами по TCP (аналог `--require-kx-v1`) |
+| DOWNGRADE_START_CHECK | hbbr | задержка (в секундах) перед проверкой снижения скорости |
+| DOWNGRADE_THRESHOLD | hbbr | порог срабатывания проверки снижения скорости (бит/мс) |
+| KEY | hbbs/hbbr | если задано — требует указанный ключ; если задано **"_"** — требует наличие любого ключа |
+| LIMIT_SPEED | hbbr | ограничение скорости (в Мбит/с) |
+| OAUTH2_CONFIG_FILE | hbbs | путь к файлу провайдеров OAuth2 / OpenID Connect (`oauth2.toml`) |
+| OAUTH2_CREATE_USER | hbbs | при значении **"1"** автоматически создаёт пользователя при первом входе через провайдера |
+| PORT | hbbs/hbbr | порт прослушивания (21116 для `hbbs`, 21117 для `hbbr`) |
+| HEALTH_PORT | hbbr | если задано, `hbbr` отвечает на HTTP-запросы `GET /livez` и `GET /readyz` на этом порту; по умолчанию выключено |
+| RELAY | hbbs | IP-адреса или DNS-имена серверов с запущенным `hbbr` (через запятую) |
+| LOG_FORMAT | hbbs, hbbr | **"json"**: по одному JSON-объекту на строку лога (`time`, `level`, `target`, `file`, `line`, `msg`); по умолчанию — текст |
+| RUST_LOG | все | уровень логирования (`error`\|`warn`\|`info`\|`debug`\|`trace`) |
+| ROCKET_SECRET_KEY | hbbs | ключ для подписи cookie API-сервера (base64, 64 байта). По умолчанию генерируется при первом запуске в `secret_key.txt` рядом с БД |
+| TRUSTED_PROXIES | hbbs, hbbr | адреса или подсети (через запятую) обратных прокси, чьим заголовкам `X-Real-IP` и `X-Forwarded-For` доверять на портах WebSocket; по умолчанию не заданы, см. [руководство по развёртыванию](docs/deployment.md#the-address-of-the-clients-behind-a-proxy) |
+| S3CONFIG_FILE | hbbs | путь к файлу конфигурации обновлений ПО (`s3config.toml`) |
+| SINGLE_BANDWIDTH | hbbr | максимальная пропускная способность одного подключения (в Мбит/с) |
+| TOTAL_BANDWIDTH | hbbr | максимальная суммарная пропускная способность (в Мбит/с) |
+
+### Управление только для авторизованных пользователей
+
+Флаг `--logged-in-only` (или `LOGGED_IN_ONLY=Y`) заставляет `hbbs` перед соединением двух узлов проверять через
+API-сервер, активна ли сессия клиента. Зарегистрировать устройство по-прежнему может любой, но управлять другим
+устройством без входа в аккаунт не получится. Неавторизованный клиент увидит сообщение «The connection is not allowed.
+You have not logged in.», а клиент с истёкшей сессией — «Your session expired.»
+
+### Вход через GitHub, Dex или другой OAuth2-провайдер
+
+Скопируйте `oauth2.toml` и укажите нужных провайдеров (у каждого провайдера нужно зарегистрировать приложение, указав
+ваш API-сервер в качестве callback-адреса). Поддерживаются типы `Github`, `Dex` и универсальный `Oauth2` (любой
+стандартный провайдер OAuth2 / OpenID Connect с указанием его URL). Веб-консоль умеет проверять конфигурацию напрямую
+через провайдера перед сохранением. Затем задайте `OAUTH2_CONFIG_FILE=oauth2.toml` и при необходимости
+`OAUTH2_CREATE_USER=1` для создания пользователя при первом входе. Подробнее — в
+[руководстве по развёртыванию](docs/deployment.md#login-with-openid-connect-and-oauth2).
+
+> **Критическое изменение после 1.1.16-sctg.14:** аккаунты провайдеров теперь привязываются к учётным записям консоли по
+> подтверждённому адресу электронной почты, а не по имени.
+> [Проверьте учётные записи перед обновлением](docs/deployment.md#upgrading-from-1116-sctg14-or-earlier-breaking-change).
+
+### Обновления клиента
+
+Клиенты могут проверять наличие новых версий на вашем API-сервере вместо GitHub: он отвечает на
+`POST /api/software/version/latest` (проверка актуальных клиентов RustDesk) и `GET /api/software/releases/latest`.
+Номер последней версии и ссылки для загрузки берутся из `s3config.toml` (S3-совместимое хранилище) — см.
+[документацию REST API](docs/api.md#software-update-endpoints).
+
+## Клиенты
+
+* **Официальные клиенты RustDesk** работают с этим сервером: достаточно указать адрес сервера и открытый ключ.
+* **Клиент SCTGDesk** — это upstream RustDesk с нашим overlay-слоем (название, иконки, серверы и ключ по умолчанию). Вы
+  собираете его под собственные серверы — см. [пользовательские сборки](docs/custom-builds.md#the-client).
+  **Веб-клиент** собирается из того же overlay.
+
+## Поддержать SCTGDesk
+
+SCTGDesk является и останется бесплатным проектом. При этом его поддерживает совсем небольшая команда в свободное время,
+и за очередным `docker pull` легко забыть, что за проектом стоят живые люди.
+
+**Из чего на самом деле состоит работа.** Отслеживание каждого релиза upstream RustDesk и поддержание совместимости с
+официальными клиентами; реализация зашифрованного обмена ключами по TCP/WebSocket и веб-клиента, которых нет в upstream;
+сборка, подпись и тестирование пакетов под пять платформ (включая MIPS-роутеры на реальном железе); публикация
+репозиториев apt, dnf и apk; ответы на issues и исправление уязвимостей.
+
+**Если SCTGDesk экономит вам время или обеспечивает работу вашего бизнеса, пожалуйста, подумайте о поддержке проекта:**
+
+* **Компании и команды**: если вы используете SCTGDesk для сотрудников, клиентов или в своих продуктах, спонсорство —
+  самый прямой способ гарантировать, что проект будет активно поддерживаться и через два года. Оно также позволяет нам
+  приоритизировать нужные вам функции и исправления.
+* **Частные пользователи и домашние лаборатории**: даже небольшая ежемесячная сумма показывает, что работу стоит
+  продолжать.
+
+<!-- Adjust to match the tiers configured on https://github.com/sponsors/sctg-development -->
+
+| | Что вы получаете |
+|---|---|
+| **Любая сумма** | Наша благодарность и ваше имя (по желанию) в [SPONSORS.md](SPONSORS.md) |
+| **Supporter** | Ваше имя или логотип в этом README |
+| **Business** | Логотип и ссылка в этом README и на сайте документации, а также приоритетное внимание к вашим задачам |
+
+**[Стать спонсором на GitHub](https://github.com/sponsors/sctg-development)**
+
+**Нет возможности поддержать финансово? Вы всё равно можете помочь:**
+
+* Поставьте звезду репозиторию — так о проекте узнают другие люди.
+* Расскажите, как вы его используете, в [Discussions](https://github.com/sctg-development/sctgdesk-server/discussions)
+  или в [ADOPTERS.md](ADOPTERS.md) (указывать название компании необязательно).
+* Сообщайте об ошибках с приложением логов, тестируйте предварительные релизы, улучшайте документацию или переводы.
+* Соберите пакет SCTGDesk для дистрибутива, который мы пока не поддерживаем.
+
+### Спонсоры
+
+<!-- Add sponsors here, with their agreement. -->
+
+Спасибо всем, кто поддерживает проект, и в особенности
+[@KardelSniper](https://github.com/KardelSniper) — нашему первому спонсору.
+
+## Сборка из исходного кода
+
+Вам понадобятся инструментарий Rust и, для сборки веб-консоли, Node.js 20.
+
+```bash
+git clone --recurse-submodules https://github.com/sctg-development/sctgdesk-server
+cd sctgdesk-server
+export DATABASE_URL=sqlite://$(pwd)/db_v2.sqlite3     # макросы sqlx проверяют SQL-запросы на этапе компиляции
+cargo build --release --locked                         # hbbs, hbbr, rustdesk-utils появятся в target/release
+```
+
+Задайте `SCTGDESK_SKIP_WEB_BUILD=1`, чтобы собрать сервер без Node.js (веб-консоль в этом случае будет заменена
+заглушкой). В [руководстве разработчика](https://sctg-development.github.io/sctgdesk-server/) описаны сборка,
+тестирование, кастомные сборки сервера и клиента, упаковка, релизы и синхронизация с upstream.
 
 ## Скриншоты
 
@@ -110,311 +369,58 @@ docker-compose up
 
 <img width="1089" alt="address books" src="https://github.com/sctg-development/sctgdesk-server/assets/165936401/db13010b-077a-4e14-943b-9d8de3266f82">
 
-<img width="730" alt="rues" src="https://github.com/sctg-development/sctgdesk-api-server/assets/165936401/3a990deb-d8bb-4725-a47d-435ec3667fee">
+<img width="730" alt="rules" src="https://github.com/sctg-development/sctgdesk-api-server/assets/165936401/3a990deb-d8bb-4725-a47d-435ec3667fee">
 
 <img width="621" alt="add rules" src="https://github.com/sctg-development/sctgdesk-api-server/assets/165936401/355f3903-2b54-4b08-abd0-e33c84a260ed">
 
-### Документация по API
+<img width="2880" height="3120" alt="image" src="https://github.com/user-attachments/assets/664c8872-f007-467d-ae23-149f7e566091" />
+
+
+### Документация API
 
 <img width="1502" alt="apidoc" src="https://github.com/sctg-development/sctgdesk-server/assets/165936401/88fe7910-fe62-43e5-a16c-70dc1201e040">
 
-### Использование в клиенте Rustdesk
+### В клиенте
 
-<img width="913" alt="Capture d’écran 2024-05-24 à 12 14 34" src="https://github.com/sctg-development/sctgdesk-server/assets/165936401/1b253577-dce2-4163-9a49-ba4b3da37812">
+<img width="913" alt="client 1" src="https://github.com/sctg-development/sctgdesk-server/assets/165936401/1b253577-dce2-4163-9a49-ba4b3da37812">
 
-<img width="923" alt="Capture d’écran 2024-05-24 à 12 07 21" src="https://github.com/sctg-development/sctgdesk-server/assets/165936401/c49b3aba-b13f-4b15-a69c-d492a90e774a">
+<img width="923" alt="client 2" src="https://github.com/sctg-development/sctgdesk-server/assets/165936401/c49b3aba-b13f-4b15-a69c-d492a90e774a">
 
-<img width="927" alt="Capture d’écran 2024-05-24 à 12 07 32" src="https://github.com/sctg-development/sctgdesk-server/assets/165936401/f447f5fa-bc77-4bc6-858a-c6cadf9b7f6c">
+<img width="927" alt="client 3" src="https://github.com/sctg-development/sctgdesk-server/assets/165936401/f447f5fa-bc77-4bc6-858a-c6cadf9b7f6c">
 
-## Генерация ссылок автообновления
+## Безопасность
 
-Мы модифицировали наш клиент, чтобы получать ссылки на автообновление с сервера API, а не из релизов Github.\
-Чтобы ссылки автообновления работали, вам необходимо изменить свой клиент, чтобы он получал ссылки автообновления с сервера API. Этот [Как это можно сделать](https://github.com/sctg-development/sctgdesk/blob/481d3516fef1daa145d8044594187cb11959f8be/src/common.rs#L953L972):
+* Встроенный API-сервер не защищён от злоупотреблений: разместите перед ним и перед портами WebSocket обратный прокси с
+  TLS (HAProxy, NGINX, Caddy и т. п.). Пример конфигурации HAProxy приведён в
+  [руководстве по развёртыванию](docs/deployment.md#tls-reverse-proxy).
+* Смените пароль администратора по умолчанию, держите `id_ed25519` в секрете и делайте его резервные копии: смена ключа
+  приведёт к тому, что все клиенты перестанут доверять вашему серверу.
+* Сообщайте об уязвимостях в порядке, описанном в [SECURITY.md](SECURITY.md).
 
-```rust
-// src/common.rs
-#[tokio::main(flavor = "current_thread")]
-async fn check_software_update_() -> hbb_common::ResultType<()> {
-    let url=format!("{}/api/software/releases/latest",get_api_server("".to_owned(), "".to_owned())).to_owned();
-    log::info!("URL for checking software updates: {}", url);
-    //let url = "https://github.com/rustdesk/rustdesk/releases/latest";
-    let latest_release_response = create_http_client_async().get(url).send().await?;
-    let latest_release_version = latest_release_response
-        .url()
-        .path()
-        .rsplit('/')
-        .next()
-        .unwrap_or_default();
+## Подпись кода
 
-    let response_url = latest_release_response.url().to_string();
+Бесплатную подпись кода для исполняемых файлов Windows в релизах предоставляет [SignPath.io](https://signpath.io) с
+сертификатом [SignPath Foundation](https://signpath.org). Благодарим SignPath за поддержку open-source проектов:
+подписанная программа отображает издателя и позволяет Windows (SmartScreen) и антивирусам убедиться, что файл не был
+изменён после сборки.
 
-    if get_version_number(&latest_release_version) > get_version_number(crate::VERSION) {
-        *SOFTWARE_UPDATE_URL.lock().unwrap() = response_url;
-    }
-    Ok(())
-}
-```
+* Файлы собираются из исходного кода этого репозитория с помощью GitHub Actions (`.github/workflows/`), а затем в том же
+  запуске отправляются в SignPath: SignPath проверяет, что сборка выполнена именно из этого репозитория.
+* Программы для macOS подписаны и нотаризованы с помощью Apple Developer ID мейнтейнеров.
+* Перед запуском скачанного бинарного файла проверяйте контрольные суммы SHA-256, публикуемые с каждым релизом.
 
-# Безопасность
+## Лицензия и исходный код
 
-Встроенный сервер API не защищен от DDOS-атак. Хорошей практикой является использование обратного прокси перед сервером API. NGINX — хороший выбор для этой цели. HAProxy также является хорошим выбором.\
-Мы используем HAProxy перед сервером API в нашей производственной среде.
-Это наш конфигурационный файл для HAProxy, он предоставлен только в качестве примера. Вы должны адаптировать его под свои собственные нужды:
+SCTGDesk распространяется под лицензией [GNU Affero General Public License v3](LICENSE). Исходный код каждого релиза
+находится в этом репозитории под соответствующим тегом. Если вы модифицируете это ПО и предоставляете другим
+пользователям доступ к нему по сети, раздел 13 лицензии обязывает вас предоставить им соответствующий исходный код вашей
+изменённой версии.
 
-```haproxy
-global
-    log /dev/log    local0
-    log /dev/log    local1 notice
-    chroot /var/lib/haproxy
-    stats socket /run/haproxy/admin.sock mode 660 level admin expose-fd listeners
-    stats timeout 30s
-    user haproxy
-    group haproxy
-    daemon
+## Участие в разработке
 
-defaults
-    log global
-    retries 2
-    timeout connect 3000ms
-    timeout server 5000ms
-    timeout client 5000ms
+[Руководство разработчика](https://sctg-development.github.io/sctgdesk-server/) · [CONTRIBUTING.md](CONTRIBUTING.md) ·
+[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) · [SECURITY.md](SECURITY.md). По общим вопросам самостоятельного развёртывания
+также актуальна [документация RustDesk](https://rustdesk.com/docs/en/self-host/).
 
-frontend hbbs_wss
-    bind 0.0.0.0:21120 ssl crt /etc/haproxy/hbb.pem
-    default_backend hbbs_wss_backend
-
-frontend hbbs_api
-    mode http
-    option forwardfor
-    bind 0.0.0.0:21114 ssl crt /etc/haproxy/api.pem
-    http-request set-header X-Forwarded-Proto https
-    default_backend hbbs_api_backend
-
-frontend hbbs_api_443
-    mode http
-    option forwardfor
-    bind 0.0.0.0:443 ssl crt /etc/haproxy/api.pem
-    http-request set-header X-Forwarded-Proto https
-    filter compression
-    compression algo gzip
-    compression type text/css text/html text/javascript application/javascript text/plain text/xml application/json
-    compression offload
-    default_backend hbbs_api_backend
-
-frontend hbbr_wss
-    bind 0.0.0.0:21121 ssl crt /etc/haproxy/hbb.pem
-    default_backend hbbr_wss_backend
-
-backend hbbs_api_backend
-    mode http
-    server srv_main 127.0.0.1:21113
-
-backend hbbs_wss_backend
-    server srv_main 127.0.0.1:21118
-
-backend hbbr_wss_backend
-    server srv_main 127.0.0.1:21119
-```
-
-Сервер hbbs запускается с помощью
-
-```service
-[Unit]
-Description=Rustdesk Signal Server
-
-[Service]
-Type=simple
-LimitNOFILE=1000000
-ExecStart=/usr/bin/hbbs --api-port=21113 -k AucFCOYVWNHRkJnx13FFh7C0tmUZ3nei5wXKmlfK6WPYthz65fRavaA5HO/OIz2kq+bCSlAqBkZgvikwVGqw/Q== --mask=10.10.0.235/24 -r rendez-vous.example.org -R rendez-vous.example.org
-#Environment="RUST_LOG=debug"
-Environment="ALWAYS_USE_RELAY=Y"
-Environment="OAUTH2_CREATE_USER=1"
-Environment="S3CONFIG_FILE=s3config.toml"
-Environment="OAUTH2_CONFIG_FILE=oauth2.toml"
-WorkingDirectory=/var/lib/rustdesk-server/
-User=
-Group=
-Restart=always
-StandardOutput=append:/var/log/rustdesk-server/hbbs.log
-StandardError=append:/var/log/rustdesk-server/hbbs.error
-# Restart service after 10 seconds if node service crashes
-RestartSec=10
-
-[Install]
-WantedBy=multi-user.target
-```
-
-# Серверная программа RustDesk
-
-[![build](https://github.com/sctg-development/sctgdesk-server/actions/workflows/multiarch-docker-hub.yml/badge.svg)](https://github.com/sctg-development/sctgdesk-server/actions/workflows/multiarch-docker-hub.yml)
-[![build](https://github.com/sctg-development/sctgdesk-server/actions/workflows/macos-intel-build.yml/badge.svg)](https://github.com/sctg-development/sctgdesk-server/actions/workflows/macos-intel-build.yml)
-[![build](https://github.com/sctg-development/sctgdesk-server/actions/workflows/windows.yml/badge.svg)](https://github.com/sctg-development/sctgdesk-server/actions/workflows/windows.yml)
-
-[**Загружать**](https://github.com/sctgdesk/sctgdesk-server/releases)
-
-[**Вручную**](https://rustdesk.com/docs/en/self-host/)
-
-[**Вопросы и ответы**](https://github.com/rustdesk/rustdesk/wiki/FAQ)
-
-Самостоятельно разместите свой собственный сервер RustDesk, он бесплатный и с открытым исходным кодом.
-
-## Как собрать вручную
-
-Для начала вам нужно иметь работающий набор инструментов для разработки Rust и рабочую установку Node ≥ 20.
-
-*   Интерфейсы (Linux, MacOS и т.д.):
-
-```bash
-DATABASE_URL=sqlite://$(pwd)/db_v2.sqlite3 cargo build --release
-```
-
-*   Окна с cmd.exe оболочкой:
-
-```cmd
-set "DATABASE_URL=sqlite://%CD%/db_v2.sqlite3" && cargo build --release
-```
-
-Три исполняемых файла будут сгенерированы в target/release.
-
-*   hbbs - сервер RustDesk ID/Rendezvous с сервером API
-*   hbbr - релейный сервер RustDesk
-*   rustdesk-utils - Утилиты RustDesk CLI
-
-Вы можете найти обновленные двоичные файлы на странице [Релизы](https://github.com/sctg-development/sctgdesk-server/releases) страница.
-
-Все выпущенные двоичные файлы после релиза v1.1.99-40 аттестованы с помощью Github Actions. Вы можете проверить аттестацию, проверив sha256sum двоичного файла с помощью `https://search.sigstore.dev/?hash=<sha256>` Например.
-
-Если вам нужны дополнительные функции [RustDesk Server Pro](https://rustdesk.com/pricing.html) может вам больше подойти.
-
-Если вы хотите разработать собственный сервер, [rustdesk-server-demo](https://github.com/rustdesk/rustdesk-server-demo) Возможно, это будет лучшим и более простым началом для вас, чем этот репозиторий.
-
-## Образы Docker
-
-Образы Docker автоматически создаются и публикуются в каждом выпуске github.
-
-Эти образы созданы на фоне `ubuntu-22.04` с единственным добавлением основных двоичных файлов (`hbbr` и `hbbs`). Они доступны на [Docker hub](https://hub.docker.com/r/sctg/sctgdesk-server/) с такими тегами:
-
-| архитектура | Изображение:Тег |
-| --- | --- |
-| АМД64 | `sctg/sctgdesk-server:latest` |
-| АРМ64В8 | `sctg/sctgdesk-server:latest` |
-
-Вы можете начать работу с этими изображениями непосредственно с `docker run` С помощью этих команд:
-
-```bash
-docker run --name hbbs --net=host -v "$PWD/data:/usr/local/share/sctgdesk" -d sctg/sctgdesk-server:latest hbbs -r <relay-server-ip[:port]> 
-docker run --name hbbr --net=host -v "$PWD/data:/usr/local/share/sctgdesk" -d sctg/sctgdesk-server:latest hbbr 
-```
-
-или без `--net=host`, но прямое подключение P2P работать не может.
-
-Для систем, использующих SELinux, замена `/root` около `/root:z` требуется для правильной работы контейнеров. В качестве альтернативы, разделение контейнеров SELinux можно полностью отключить, добавив опцию `--security-opt label=disable`.
-
-```bash
-docker run --name hbbs -p 21114:21114 -p 21115:21115 -p 21116:21116 -p 21116:21116/udp -p 21118:21118 -v "$PWD/data:/usr/local/share/sctgdesk" -d sctg/sctgdesk-server:latest hbbs -r <relay-server-ip[:port]> 
-docker run --name hbbr -p 21117:21117 -p 21119:21119 -v "$PWD/data:/usr/local/share/sctgdesk" -d sctg/sctgdesk-serverlatest hbbr 
-```
-
-Тем `relay-server-ip` parameter — это IP-адрес (или DNS-имя) сервера, на котором работают эти контейнеры. Тем **необязательный** `port` необходимо использовать, если вы используете порт, отличный от **21117** для `hbbr`.
-
-Вы также можете использовать docker-compose, используя эту конфигурацию в качестве шаблона:
-
-```yaml
-version: '3'
-
-networks:
-  sctgdesk-net:
-    external: false
-
-services:
-  hbbs:
-    container_name: hbbs
-    ports:
-      - 21114:21114
-      - 21115:21115
-      - 21115:21115
-      - 21116:21116
-      - 21116:21116/udp
-      - 21118:21118
-    image: sctg/sctgdesk-server:latest
-    command: hbbs -r sctgdesk.example.com:21117
-    volumes:
-      - ./data:/usr/local/share/sctgdesk
-    networks:
-      - sctgdesk-net
-    depends_on:
-      - hbbr
-    restart: unless-stopped
-
-  hbbr:
-    container_name: hbbr
-    ports:
-      - 21117:21117
-      - 21119:21119
-    image: sctg/sctgdesk-server-server:latest
-    command: hbbr
-    volumes:
-      - ./data:/usr/local/share/sctgdesk
-    networks:
-      - sctgdesk-net
-    restart: unless-stopped
-```
-
-Отредактируйте строку 16 так, чтобы она указывала на ваш ретрансляционный сервер (тот, который прослушивает порт 21117). Вы также можете отредактировать линии объема (строка 18 и строка 33), если вам это нужно.
-
-(Авторство Docker-Compose принадлежит @lukebarone и @QuiGonLeong)
-
-> Обратите внимание, что здесь sctg/sctgdesk-server-server:latest в Китае может быть заменен на номер последней версии на dockerhub, например, sctg/sctgdesk-server-server:1.1.99-37. В противном случае старая версия может быть подтянута из-за ускорения изображения.
-
-## Как создать пару ключей
-
-Пара ключей нужна для шифрования; Вы можете предоставить его, как объяснялось ранее, но вам нужен способ его создания.
-
-Вы можете использовать эту команду для создания пары ключей:
-
-```bash
-/usr/bin/rustdesk-utils genkeypair
-```
-
-Если у вас нет (или вы не хотите) `rustdesk-utils` Пакет, установленный в вашей системе, вы можете вызвать ту же команду с Docker:
-
-```bash
-docker run --rm --entrypoint /usr/bin/rustdesk-utils  sctg/sctgdesk-server-server:latest genkeypair
-```
-
-На выходе получится примерно следующее:
-
-```text
-Public Key:  8BLLhtzUBU/XKAH4mep3p+IX4DSApe7qbAwNH9nv4yA=
-Secret Key:  egAVd44u33ZEUIDTtksGcHeVeAwywarEdHmf99KM5ajwEsuG3NQFT9coAfiZ6nen4hfgNICl7upsDA0f2e/jIA==
-```
-
-## Пакеты
-
-Для каждого двоичного файла доступны отдельные пакеты .deb, вы можете найти их в разделе [Релизы](https://github.com/sctg-development/sctgdesk-server/releases).
-Эти пакеты предназначены для следующих дистрибутивов:
-
-*   Ubuntu 22.04 LTS
-*   MacOS, Intel или Apple Silicon
-*   Windows x86\_64 или i686
-
-## Переменные ENV
-
-hbbs и hbbr могут быть сконфигурированы с использованием этих переменных ENV.
-Вы можете указать переменные как обычно или использовать команду `.env` файл.
-
-| переменная | Двоичный | Описание |
-| --- | --- | --- |
-| ALWAYS_USE_RELAY | ХББС | если установлено значение **«У»** Запрещает прямое одноранговое соединение |
-| DOWNGRADE_START_CHECK | ХББР | задержка (в секундах) перед проверкой на понижение версии |
-| DOWNGRADE_THRESHOLD | ХББР | порог проверки на понижение версии (бит/мс) |
-| КЛЮЧ | ГББС/ГББР | если установлено, принудительно использовать определенный ключ, если установлено значение **"\_"** Принудительное использование любой клавиши |
-| LIMIT_SPEED | ХББР | ограничение скорости (в Мб/с) |
-| OAUTH2\_CONFIG_FILE | ХББС | Путь к файлу конфигурации OAuth2 |
-| OAUTH2\_CREATE_USER | ХББС | если установлено значение **"1"** Создание пользователя, если его нет |
-| ПОРТ | ГББС/ГББР | Порт прослушивания (21116 для HBBS - 21117 для HBBR) |
-| РЕЛЕ | ХББС | IP-адрес/DNS-имя компьютеров под управлением hbbr (через запятую) |
-| RUST_LOG | все | установить уровень отладки (error|warn|info|debug|trace) |
-| S3CONFIG_FILE | ХББС | Путь к файлу конфигурации S3 |
-| SINGLE_BANDWIDTH | ХББР | максимальная пропускная способность для одного соединения (в Мбит/с) |
-| TOTAL_BANDWIDTH | ХББР | максимальная общая пропускная способность (в Мбит/с) |
+Если вам нравится наша работа, поставьте репозиторию звезду или
+[поддержите проект](https://github.com/sponsors/sctg-development).
